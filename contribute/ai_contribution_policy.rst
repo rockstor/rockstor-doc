@@ -20,8 +20,8 @@ Contribution development is a personal effort. While interaction with an LLM can
 
 Rockstor welcomes new contributors, and encourages learning through interaction with the community. We recognize that AI can improve productivity and make contributing more accessible. **However, making it easier to generate code does not make it easier to maintain.**
 
-4. Respect the maintainers' time
---------------------------------
+4. Respect project resources
+----------------------------
 
 Rockstor is maintained by a small team, and reviewing contributions takes time and effort. Submitting AI-generated work without understanding or validating it shifts that burden onto maintainers and can threaten the project's long-term sustainability. Automated or excessive use of project resources is equally unwelcome.  Low-effort, repetitive, or automated submissions may be closed without detailed review, and repeated abuse may result in restrictions or bans.
 
