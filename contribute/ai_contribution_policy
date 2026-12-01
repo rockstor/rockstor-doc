@@ -1,1 +1,43 @@
+Rockstor AI Contribution Policy
+===============================
+
+1. Scope and Definition of AI
+-----------------------------
+
+For the purposes of this policy, Artificial Intelligence (AI) includes Generative AI (GenAI), Large Language Models (LLMs), AI coding assistants, autonomous or agentic development tools, and other machine-learning technologies capable of generating or substantially modifying code, documentation, tests, or other project contributions. This includes technologies described as Super Intelligence (SI), Synthetic Intelligence (SI), or by other emerging terminology. Traditional development tools, such as compilers, linters, static analyzers, and conventional code-completion utilities, are excluded unless they incorporate generative capabilities.
+
+2. Contributors Are Responsible for Their Work
+----------------------------------------------
+
+Contributors are personally responsible for their submissions and must understand, review, and test their work to ensure its quality, correctness, and security, regardless of whether AI was used.
+
+3. AI Is a Tool, Not a Replacement for the Developer
+----------------------------------------------------
+
+AI may be used to support learning and contribution development, but it is not a replacement for technical knowledge, sound judgment, or an active understanding of the work being submitted.
+
+4. AI-Assisted Contributions Are Welcome
+----------------------------------------
+
+Rockstor recognizes that AI can improve productivity and welcomes its responsible use to develop high-quality contributions.
+
+5. Lower Barriers Require Greater Responsibility
+------------------------------------------------
+
+Rockstor welcomes new contributors and values community submissions, but using AI to augment personal effort does not reduce the contributor's obligation to thoroughly review and validate the work before submission.
+
+6. Respect the Maintainers' Time
+--------------------------------
+
+A high volume of poorly prepared or inadequately reviewed submissions places an undue burden on Rockstor's small core team and can threaten the project's long-term viability.
+
+7. Transparency in AI Usage
+---------------------------
+
+Contributors must disclose which AI tools they used and briefly explain how those tools assisted in preparing their submissions.
+
+8. Review and Acceptance
+------------------------
+
+All contributions are held to the same quality standards, and maintainers may request additional explanations or revisions, or reject submissions that are not adequately understood, explained, or validated.
 
