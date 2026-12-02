@@ -50,4 +50,4 @@ and repeated abuse may result in restrictions or bans.
 
 If AI helped generate or substantially modify your contribution, acknowledge, and characterize that assistance.
 There is no need to identify specific tools, or services.
-What matters is that you can explain your work in your own words, and answer questions about it.
+**What matters is that you can explain your work in your own words, and answer questions about it.**
