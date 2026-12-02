@@ -10,7 +10,7 @@ Rockstor, and open source projects are inherently human endeavors,
 made up of people who share their time, knowledge, and skills, to build and maintain something useful.
 We recognize that AI tools are increasingly being used in software development, 
 bringing both opportunities, and challenges.  
-Our goal is to maintain the human understanding, responsibility, and collaboration, that underpin open source software.
+**Our goal is to maintain the human understanding, responsibility, and collaboration, that underpin open source software.**
 To strike this balance it’s important to define what we consider AI, 
 and what we expect from contributors that use it.
 
