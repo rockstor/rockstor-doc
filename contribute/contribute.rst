@@ -280,11 +280,13 @@ Beginning with v4.5.4-0, Rockstor now leverages the Python packaging and depende
 We thus provide a single build script (`build.sh <https://github.com/rockstor/rockstor-core/blob/testing/build.sh>`_)
 that will install Poetry, Rockstor's dependencies, and then build Rockstor in one command.
 As a result, this step may take a bit of time the first time it is run, but should be much faster on subsequent builds.
+Running the second command ensures the build script is executable so it can be run by the rockstor-build.service systemd service.
 
 .. code-block:: text
 
          buildvm:~ # cd /opt/rockstor
-         buildvm:/opt/rockstor # sh build.sh
+         buildvm:/opt/rockstor # chmod u+x build.sh
+         buildvm:/opt/rockstor # ./build.sh
 
 The build process should end with a list of further instructions (detailed below).
 Simply run each of these steps:
