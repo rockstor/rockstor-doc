@@ -286,7 +286,7 @@ Running the second command ensures the build script is executable so it can be r
 
          buildvm:~ # cd /opt/rockstor
          buildvm:/opt/rockstor # chmod u+x build.sh
-         buildvm:/opt/rockstor # sh build.sh
+         buildvm:/opt/rockstor # ./build.sh
 
 The build process should end with a list of further instructions (detailed below).
 Simply run each of these steps:
