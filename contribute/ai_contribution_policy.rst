@@ -14,7 +14,7 @@ bringing both opportunities, and challenges.
 To strike this balance it’s important to define what we consider AI, 
 and what we expect from contributors that use it.
 
-Artificial Intelligence (AI) includes Generative AI (GenAI), Large Language Models (LLMs), AI coding assistants, autonomous or agentic development tools, and similar technologies, used to generate or modify code, documentation, tests, or other contributions
+Artificial Intelligence (AI) includes Generative AI (GenAI), Large Language Models (LLMs), AI coding assistants, autonomous or agentic development tools, and similar technologies, used to generate or modify code, documentation, tests, or other contributions.
 This includes technologies described as Super Intelligence (SI), Synthetic Intelligence (SI), or other emerging terminology.
 Traditional development tools such as compilers, linters, static analyzers, and conventional code-completion utilities, are excluded unless they incorporate generative capabilities.
 
