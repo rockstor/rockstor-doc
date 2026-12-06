@@ -40,8 +40,7 @@ Rockstor is maintained by a small team, and reviewing contributions takes time a
 Submitting AI-generated work without understanding, or validating it, shifts that burden onto maintainers,
 and can threaten the project's long-term sustainability.
 Automated, or excessive use of project resources is equally unwelcome.
-**Low-effort, repetitive, or automated submissions may be closed without detailed review,
-and repeated abuse may result in restrictions or bans.**
+**Low-effort, repetitive, or automated submissions may be closed without detailed review, and repeated abuse may result in restrictions or bans.**
 
 5. Transparency in AI Usage
 ---------------------------
