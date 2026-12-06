@@ -29,8 +29,7 @@ You are responsible for its quality, security, and correctness, and compliance w
 3. AI-assisted contributions are allowed
 ----------------------------------------
 
-Rockstor welcomes new contributors,
-and encourages learning through interaction with the community.
+Rockstor welcomes new contributors, and encourages learning through interaction with the community.
 We recognize that AI can improve productivity, and make contributing more accessible.
 **However, making it easier to generate code does not make it easier to maintain.**
 
