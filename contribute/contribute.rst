@@ -5,8 +5,8 @@ Contributing to Rockstor - Overview
 ===================================
 
 Rockstor is free and open source software and we are proud of our developer and user community.
-Anyone can contribute in a number of different ways.  However if you haven't, Please review the :ref:`ai_contribution_policy`
-before submitting AI-assisted contributions.
+Anyone can contribute in a number of different ways.
+Before submitting AI-assisted contributions, please review the :ref:`ai_contribution_policy` to ensure consistency with the goals of this project.
 
 .. _storageexperts:
 
