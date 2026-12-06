@@ -36,8 +36,7 @@ We recognize that AI can improve productivity, and make contributing more access
 4. Respect project resources
 ----------------------------
 
-Rockstor is maintained by a small team, 
-and reviewing contributions takes time and effort.
+Rockstor is maintained by a small team, and reviewing contributions takes time and effort.
 Submitting AI-generated work without understanding, or validating it, shifts that burden onto maintainers,
 and can threaten the project's long-term sustainability.
 Automated, or excessive use of project resources is equally unwelcome.
