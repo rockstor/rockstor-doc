@@ -20,9 +20,8 @@ Reporting a Vulnerability
 
 When reporting a suspected vulnerability, please:
 
-* Submit your findings privately using GitHub's vulnerability reporting feature under the Security tab of the Rockstor repository. 
-  Select **Report a vulnerability** to submit your report directly to the Rockstor maintainers. 
-  Do not use public GitHub issues to report security vulnerabilities.
+* Submit your findings using the `Rockstor security email address <mailto:security@rockstor.com>`_ to submit your report directly to the Rockstor maintainers. 
+  Do not use public repository issues feature to report security vulnerabilities.
 
 * Provide sufficient information to reproduce and investigate the issue, including affected versions, configuration details, and steps to reproduce the vulnerability.
 
@@ -41,7 +40,7 @@ When you report a potential security vulnerability, the Rockstor project will ma
 
 * Acknowledge receipt of your report.
 
-* Investigate the reported vulnerability and assess its potential   impact.
+* Investigate the reported vulnerability and assess its potential impact.
 
 * Keep you informed of significant developments as the investigation progresses.
 
