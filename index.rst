@@ -39,6 +39,7 @@ We also have installer profiles for the **Raspberry Pi4** and **RPi 400** SBCs.
    contribute_section
    faq
    support
+   responsible_disclosure
 
 
 .. _featurestable:
