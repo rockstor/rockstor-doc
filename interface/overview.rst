@@ -20,67 +20,63 @@ with the list of :ref:`rockons_available` expanding all the time.
 Initial Rock-ons Setup
 ----------------------
 
-As Rock-ons/docker containers are like mini linux installs, they require
-somewhere to live. In Rockstor it is recommended that you setup a Share
-specifically for this purpose.
+As Rock-ons/docker containers are like mini linux installs, they require somewhere to live. 
+In Rockstor it is recommended that you setup a Share specifically for this purpose.
 
 .. warning::
-    It is recommended to **not** use the system disk to store Rock-ons and their
-    configurations on. Storing Rock-ons on the system disk will make Rock-on
-    restores more difficult. See :ref:`rockonrestore` for more information.
+    It is recommended to **not** use the system disk to store Rock-ons and their configurations on. 
+    Storing Rock-ons on the system disk will make Rock-on restores more difficult. See :ref:`rockonrestore` for more information.
 
 .. note::
-    All Rock-ons will then be installed into this shared area but each
-    will remain independent and during the setup of each Rock-on you are given
-    the option to store their respective configuration and data in other shares.
-    This is good practice as it keeps your Rock-on config and data apart from
-    the Rock-ons themselves. You do not have to separate the config and data
-    within each rock-on but that is also good practice, and is why this option
-    is offered.
+    All Rock-ons will then be installed into this shared area but each will remain independent and during the setup of each Rock-on you are given the option to store their respective configuration and data in other shares.
+    This is good practice as it keeps your Rock-on config and data apart from the Rock-ons themselves. 
+    You do not have to separate the config and data within each rock-on but that is also good practice, and is why this option is offered.
 
-It is assumed that :ref:`pools` and one or more shares in those pools
-(see our :ref:`createshare`) have already been created, appropriate for the
-Rock-on requirements, e.g. a *plex-media* share and a *plex-config* share.
+It is assumed that :ref:`pools` and one or more shares in those pools (see our :ref:`createshare`) have already been created, appropriate for the Rock-on requirements, e.g. a *plex-media* share and a *plex-config* share.
 
-As a one-time setup activity, it is also necessary to create
-the :ref:`rockons_root` share.
+As a one-time setup activity, it is also necessary to create the :ref:`rockons_root` share.
 
 .. _rockons_root:
 
 The Rock-ons root
 ^^^^^^^^^^^^^^^^^
-All Rock-ons require the **Rock-on service** to be enabled and prior to
-enabling this service it must be configured. This is a simple matter of
-configuring a sufficiently large share for the rock-ons to be installed into.
+All Rock-ons require the **Rock-on service** to be enabled and prior to enabling this service it must be configured. 
+This is a simple matter of configuring a sufficiently large share for the rock-ons to be installed into.
 
 It is recommended to create a *dedicated* share to be used as the Rock-ons root.
-While any share can be chosen as the Rock-ons root, it is **strongly** recommended
-to create a share to be used **only** as the Rock-ons root to prevent any
-conflict that may arise with a mixed-use share. The Rock-ons root share is
-used by Docker to store permanent data such as images and container
-layers. As a result, any conflict or alteration of these data that might result
-from a mixed-use share has the potential to break the installed Rock-ons.
-Note that the rock-ons root share can be part of any :ref:`pool<pools>`
-and does not require the creation of a dedicated pool.
+While any share can be chosen as the Rock-ons root, it is **strongly** recommended to create a share to be used **only** as the Rock-ons root to prevent any conflict that may arise with a mixed-use share. 
+The Rock-ons root share is used by Docker to store permanent data such as images and container layers. 
+As a result, any conflict or alteration of these data that might result from a mixed-use share has the potential to break the installed Rock-ons.
+Note that the rock-ons root share can be part of any :ref:`pool<pools>` and does not require the creation of a dedicated pool.
 
 .. note::
-    While it is possible to use the existing 'out of the box' home share
-    this is **not recommended** for the reason described above. Similarly,
-    while it is possible to create the rock-ons root share on the system pool,
-    this is **not recommended** either.
+    While it is possible to use the existing 'out of the box' home share this is **not recommended** for the reason described above. 
+    Similarly, while it is possible to create the rock-ons root share on the system pool, this is **not recommended** either.
 
-As an example, the following shows a **Recommended Minimum 5 GB rock-ons-root**
-share backed by a previously created pool named **rock-pool**.
+As an example, the following shows a **Recommended Minimum 5 GB rock-ons-root** share backed by a previously created pool named **rock-pool**.
 
 .. image:: /images/interface/docker-based-rock-ons/rockons_root_share.png
    :width: 100%
    :align: center
 
-Note that during the lifetime of Rock-ons several snapshots will be created so
-plan to be able to expand this share if need be.
+Note that during the lifetime of Rock-ons several snapshots will be created so plan to be able to expand this share if need be.
 
-Then click on the **spanner** next to the **Rock-on service** on the **System**
-page.
+.. warning::
+
+   **Do not delete Rock-ons root snapshots.**
+
+   **Do not delete snapshots associated with the Rock-ons root share.
+   Doing so can break your installed Rock-ons and prevent them from starting or working correctly. 
+   Leave these snapshots in place and allow Docker to manage them.**
+
+   Rock-ons use Docker, which relies on Btrfs snapshots to store and manage the layers that make up container images. 
+   These snapshots are created automatically as Rock-ons are installed and are an essential part of how they operate. 
+   Unlike snapshots created for backup or recovery, they are part of the Rock-ons themselves.
+
+   Docker uses these snapshots to efficiently store and share data between containers without unnecessarily duplicating it. 
+   Deleting them removes parts of the container images that your Rock-ons depend on, potentially requiring the affected Rock-ons to be reinstalled.
+
+To configure your desired Rock-on click on the **spanner** next to the **Rock-on service** on the **System** page.
 
 .. image:: /images/interface/docker-based-rock-ons/small_services.png
    :width: 100%
@@ -94,35 +90,29 @@ Now to **select** the share to use for your **Rock-ons root**.
 
 **Select** the **rock-on-root** share that we created earlier and **Submit**
 
-Now **enable** the **Rock-on service** and proceed to the Rock-ons
-page.
+Now **enable** the **Rock-on service** and proceed to the Rock-ons page.
 
 .. image:: /images/interface/docker-based-rock-ons/rockons_page.png
    :width: 100%
    :align: center
 
-If no Rock-ons are showing on the **All** tab then click the **Update** button
-to refresh the list of available Rock-ons. To install a listed Rock-on use
-its **Install** button on the Rock-ons WebUI page.
+If no Rock-ons are showing on the **All** tab then click the **Update** button to refresh the list of available Rock-ons. 
+To install a listed Rock-on use its **Install** button on the Rock-ons WebUI page.
 
 .. _rockons_user_group:
 
 UID and GID usage in Rock-ons
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-During the configuration of Rock-ons, quite a few of them require the specification
-of a User ID (UID) and/or a Group ID (GID). Aside from the various options using
-the command line to determine existing UIDs and GIDs, the simplest way is to
-take advantage of the User and/or Group management screens. Navigate to *System
---> Users* (or *Groups*, if necessary).
+During the configuration of Rock-ons, quite a few of them require the specification of a User ID (UID) and/or a Group ID (GID). 
+Aside from the various options using the command line to determine existing UIDs and GIDs, the simplest way is to take advantage of the User and/or Group management screens. 
+Navigate to *System --> Users* (or *Groups*, if necessary).
 
 .. image:: /images/interface/docker-based-rock-ons/users_page.png
    :width: 100%
    :align: center
 
-The two highlighted columns show the UID and GID. In the example above, the
-user :code:`plex` has the UID 1001, as well as the GID 1001, which could then
-be used to set up the Plex rock-on.
+The two highlighted columns show the UID and GID. In the example above, the user :code:`plex` has the UID 1001, as well as the GID 1001, which could then be used to set up the Plex rock-on.
 
 .. _adding_rockons:
 
@@ -130,8 +120,7 @@ Adding your own Rock-on
 -----------------------
 
 The `rockon-registry <https://github.com/rockstor/rockon-registry>`_ GIT repo contains all the :ref:`rockons_available` definition files.
-Consider contributing, or asking your favourite project to contribute to this repository;
-see :ref:`contributerockons` for more information.
+Consider contributing, or asking your favourite project to contribute to this repository; see :ref:`contributerockons` for more information.
 
 .. note::
     You can also add to your available Rock-ons locally.
@@ -459,8 +448,7 @@ Symptoms are things like:
 * The Rock-on fails to start when it worked in previous cases without any
   issues. However, this could also be related to a breaking update of
   the underlying image used for the Rock-on.
-* The WebUI throws an error like this when uninstalling/reinstalling a
-  Rock-on:
+* The WebUI throws an error like this when uninstalling/reinstalling a Rock-on:
 
   * :code:`Unknown internal error doing a GET to /api/rockons?page...`.
 
