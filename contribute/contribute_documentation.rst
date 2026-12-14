@@ -3,6 +3,9 @@
 Contributing to Rockstor documentation
 ======================================
 
+Contributing to **rockstor-doc** is a great way for non-developers to contribute to the project.
+Before you start, please review the :ref:`ai_contribution_policy` on submitting AI-assisted pull requests.
+
 Steps for contributing to **rockstor-doc** repo are similar to contributing to **rockstor-core**, 
 as we follow the same fork and pull request model.
 We will assume you have basic proficiency with Git and are familiar with using a text editor or IDE of your choice.

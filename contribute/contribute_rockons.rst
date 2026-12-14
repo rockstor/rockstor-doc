@@ -26,9 +26,11 @@ the Rock-on structure described in the Rock-on repository
 3. Upload the file to ``/opt/rockstor/rockons-metastore/[app].json``. Hit
 update in the Web-UI and install your brand new Rock-on!
 
-If you would like to share your app with the rest of the Rockstor community, open
-an issue describing what you are trying to contribute and then a subsequently
-linked pull request in this repository.
+If you would like to share your app with the rest of the Rockstor community, we welcome the
+contribution.
+Before submitting AI-assisted contributions, please review the :ref:`ai_contribution_policy` . 
+Now that you're ready to submit commence by opening an issue describing what you are trying to contribute
+and then a subsequently linked pull request in this repository.
 Please follow these guidelines when opening a pull request:
 
 1. One Rock-on per pull request please. If you are working on multiple apps,
