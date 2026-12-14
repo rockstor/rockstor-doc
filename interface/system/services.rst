@@ -51,17 +51,17 @@ To do so, click on the **wrench** icon and fill in the form with the values corr
    :align: center
 
 The individual fields of the form are described below.
+See `SSSD documentation <https://manpages.opensuse.org/Tumbleweed/sssd-ad/sssd-ad.5.en.html>`_ for further details.
 
 * **Domain/Realm name**: Specifies the desired Active Directory or Domain.
 * **Administrator Username**:  Name of the user to use for the enrollment to the AD. This should be the AD's administrator account.
 * **Password**: Password for the Administrator username.
-* **Enable enumeration**: Fetch and display all users/groups values.
-  As this option can have a notable performance cost in some servers (with high number of users, for instance), this option is disabled by default.
+* **Enable enumeration**: Fetch and display all users/groups values. 
+  As this option can have a notable performance cost in some servers (with high number of users, for instance), 
+  this option is disabled by default. 
   Note, however, that this option must be enabled for Rockstor to be able to list AD users and groups in the Web-UI.
-  See `SSSD FAQ <https://docs.pagure.org/sssd.sssd/users/faq.html#when-should-i-enable-enumeration-in-sssd-or-why-is-enumeration-disabled-by-default>`_ for further details.
-* **Disable automatic ID mapping**: By default, the AD provider will map UID and GID values from the objectSID parameter in Active Directory.
+* **Disable automatic ID mapping**: By default, the AD provider will map UID and GID values from the objectSID parameter in Active Directory. 
   Check this option if you want to disable ID mapping and instead rely on POSIX attributes defined in Active Directory.
-  See `SSSD documentation <https://manpages.opensuse.org/Tumbleweed/sssd-ad/sssd-ad.5.en.html>`_ for further details.
 * **Treat user and group names as case-sensitive**
 
 Rockstor 4 relies on `SSSD <https://sssd.io/>`_ for the management of identities provided by AD.
