@@ -1,6 +1,6 @@
 
-Product FAQ
-===========
+FAQ
+===
 
 
 What is Rockstor?
