@@ -137,7 +137,7 @@ So ensure that you have at least 2 GB free on your system disk ('ROOT' Pool), be
     "zypper ... dup ..." command has completed.
     This enables the new legs to be the ones running the show.
     **Upstream reference**:
-    `SDB:System upgrade <https://en.opensuse.org/SDB:System_upgrade>`_
+    `SDB:System upgrade to Leap 15.6 <https://en.opensuse.org/SDB:System_upgrade_to_Leap_15.6>`_
 
 .. code-block:: console
 
