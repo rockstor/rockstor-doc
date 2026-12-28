@@ -26,7 +26,6 @@ The following state information is saved as part of a backup
 * Users and Groups
 * Samba configuration and exports (**Note**: only the global Samba configuration will be restored, share level custom configuration entries will be backed up into the file, but are as of yet not being restored).
 * NFS configuration and exports
-* Schedule task configuration
 * Service configurations (ntp, smartd etc..)
 * Service status (on/off)
 * Scheduled task configuration
@@ -52,6 +51,7 @@ states to the list of saved states in the future.
 * Appliance configurations
 * Dashboard customizations
 * Network interface settings
+* SFTP exports configuration
 
 This feature is found in the **Config Backups** section on the **System** page.
 
