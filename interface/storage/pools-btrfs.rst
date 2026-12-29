@@ -3,11 +3,14 @@
 Pools
 =====
 
-A Pool in Rockstor is a set of drives combined and represented as a single
-volume. Pools have attributes such as redundancy profile and compression to
-safeguard and store data efficiently. Pools can be expanded or shrunk by adding
-or removing drives. In other words, a Pool is a single or multi device
-BTRFS filesystem.
+Rockstor uses the term Pool to describe a Btrfs volume or filesystem that combines one or more drives into a single data storage space.
+Pools have attributes such as redundancy profiles and compression to safeguard and store data efficiently.
+Pools can be expanded or shrunk by adding or removing drives.
+
+For additional information about the underlying requirements, limitations, and considerations associated with multi-device filesystems, see the upstream `Btrfs multi-device support <https://btrfs.readthedocs.io/en/latest/btrfs-man5.html#multi-device-support>`_ documentation.
+
+Multi-device configurations involving the system's **ROOT** filesystem have additional device discovery requirements to ensure the system can boot successfully.
+All member devices must be discovered and registered during boot, which depends on appropriate support from the underlying openSUSE initramfs.
 
 Pool related operations can be managed from the **Pools** screen listed under
 the **Storage** tab of the Web-UI.
@@ -19,7 +22,7 @@ Creating a Pool
 
 Whole (un-partitioned) drives are very much preferred as Rockstor Pool members.
 
-See :ref:`import_data` to re-establish a prior Rockstor installs Pool.
+See :ref:`import_data` to re-establish a Pool from a previous Rockstor installation.
 It may also be possible to import similarly structured btrfs volumes, single or multi member.
 
 Click on **Create Pool** button and submit the create pool form to create a pool.
@@ -34,16 +37,14 @@ Redundancy profiles
 A broad abstraction of BTRFS raid profiles are available when creating a pool.
 
 - Rockstor 4.1.0-0 and earlier supported btrfs raid single, 0, 1, 10, 5, and 6; with no mixed profile awareness.
-- Starting with Rockstor 4.6.0-0 the Web-UI now supports: single, single-dup, 0, 1, 10, 5, 6, raid1c3, raid1c4, raid1-1c3, raid1-1c4,
-  raid10-1c3, raid10-1c4, raid5-1, raid5-1c3, raid6-1c3, raid6-1c4.
+- Starting with Rockstor 4.6.0-0 the Web-UI now supports: single, single-dup, 0, 1, 10, 5, 6, raid1c3, raid1c4, raid1-1c3, raid1-1c4, raid10-1c3, raid10-1c4, raid5-1, raid5-1c3, raid6-1c3, raid6-1c4.
 
 .. warning::
     Please see :ref:`btrfsnature` to avoid some surprises regarding the way btrfs does raid.
 
 .. note::
     No btrfs raid profile requires that its member drives be matched in size.
-    But in the case of btrfs raid0 particularly,
-    the available space is maximised if they are similar, or ideally the same.
+    But in the case of btrfs raid0 particularly, the available space is maximised if they are similar, or ideally the same.
 
 .. _mixed_raid_levels:
 
@@ -138,7 +139,7 @@ The BTRFS community consensus is that btrfs raid6 is currently ***not recommende
 raid10
 ......
 
-Can sustain **a practical maximum of one drive failures**.
+Can sustain **a practical maximum of one drive failure**.
 Four or more drives are required.
 Uses a Raid0 (strip) of Raid1 mirrors.
 Btrfs raid 10 offers the best overall performance with single drive redundancy.
@@ -232,8 +233,8 @@ Pool Resize/ReRaid
 
 A convenience feature of btrfs Pool management is the ability to add or remove drives,
 and change redundancy profiles, while still using the Pool.
-The persistence of a pool's accessibility is otherwise known as it's 'online' state.
-And so these changes are referenced as it's online capabilities.
+The persistence of a pool's accessibility is otherwise known as its 'online' state.
+And so these changes are referenced as its online capabilities.
 
 A performance reduction is expected during any changes of this sort,
 but depending on your hardware overhead, this can be unnoticeable.
@@ -285,7 +286,7 @@ And we have then switched to a rw,degraded mount to allow for the Pool changes.
 A degraded mount option is required when there is a detached/missing disk; irrespective of drive count and btrfs raid level.
 Otherwise any mount operation is refused.
 The intention of the obligatory 'degraded' option is to ensure conscious intervention during an enhanced data loss state.
-And a Pool may well go read only on it's own, by design, shortly after loosing access to one of it's members.
+And a Pool may well go read only on its own, by design, shortly after losing access to one of its members.
 Again this is a data loss prevention tactic.
 Continuing to write new data to a degraded pool incurs a progressively increasing risk of data loss.
 
@@ -299,10 +300,10 @@ We would receive the following error:
 
 So we must first change this Pool's btrfs raid level to one that can sustain our examples target single disk count.
 This leaves only btrfs raid single.
-Note that we would not need this additional risky step if we were not running our raid 1 with it's minimum disk count.
+Note that we would not need this additional risky step if we were not running our raid 1 with its minimum disk count.
 Then if/when the first disk died/became unusable,
 we could simply select the Remove disk wizard option and still be within the 2 disk minimum for our raid level.
-Extra steps are considered risky as it stresses the remaining disks when on of their kin has recently died.
+Extra steps are considered risky as it stresses the remaining disks when one of their kin has recently died.
 Often drives are of a similar age and wear level so this may not bode well for the remaining pool members.
 
 So we must, in this example case, select **Modify RAID level only**.
@@ -332,8 +333,8 @@ and that the operation, depending on many factors, can last many hours to comple
 Once this re-raid operation is complete,
 indicated by the new **Raid configuration:** entry in the pool details page,
 we can :ref:`remove our detached disk <poolremovedisks>`.
-As we are now no longer restricted by our prior raid level and it's associated 2 disk count minimum.
-Again this raid level change would not have been required if we had not run our Pool at it's minim disk count for it's raid level.
+As we are now no longer restricted by our prior raid level and its associated 2 disk count minimum.
+Again this raid level change would not have been required if we had not run our Pool at its minimum disk count for its raid level.
 
 .. _pooladddisks:
 
@@ -366,7 +367,7 @@ This gives the following disk member selection dialog; in this example we have s
    :width: 100%
    :align: center
 
-And it's consequent summary page:
+And its consequent summary page:
 
 .. image:: /images/interface/storage/pool-resize-reraid-wizard-remove-summary.png
    :width: 100%
@@ -388,7 +389,7 @@ that it is removed from the custom mount options after a Pool has been returned 
 Pool deletion
 -------------
 
-A *Pool* can be deleted by click on the corresponding **trash** icon for it in the *Pools*
+A *Pool* can be deleted by clicking on the corresponding **trash** icon for it in the *Pools*
 screen under the *Storage* tab of the Web-UI.
 
 
@@ -396,8 +397,7 @@ screen under the *Storage* tab of the Web-UI.
    :width: 100%
    :align: center
 
-A Pool can also be deleted using the **Delete** button inside it's detail
-screen.
+A Pool can also be deleted using the **Delete** button inside its detail screen.
 
 .. warning::
 
