@@ -145,6 +145,17 @@ Add a remote called **upstream** to periodically rebase your local repository wi
 
         you@laptop:~/dev/rockstor-core> git remote add upstream https://github.com/rockstor/rockstor-core.git
 
+Rockstor is a Linux-based project.  
+Therefore, all code contributions must use ``LF`` line endings to prevent unchanged lines from appearing as modified in pull requests.
+To maintain consistent line endings, configure your local Git repository to use Linux-style ``LF`` rather than Windows-style ``CRLF`` line endings: 
+
+.. code-block:: console
+
+        you@laptop:~/dev/rockstor-core> git config --local core.autocrlf input
+
+This setting converts ``CRLF`` line endings to ``LF`` when staging new or modified text files for a commit, while preserving line endings during checkout. 
+To prevent ``CRLF`` line endings from being introduced while editing files, please also configure your editor or IDE to use ``LF`` line endings.
+
 .. _makechanges:
 
 Making changes
