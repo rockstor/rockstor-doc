@@ -157,10 +157,17 @@ To generate or update the HTML files, use the following command:
 If you use our :ref:`docker image<dockersphinx>`, you can use the following
 command:
 
+
 .. code-block:: console
 
-    you@laptop:~/dev/rockstor-doc> docker run --rm -v $PWD:/docs ghcr.io/rockstor/rockstor-doc:master make html
+    you@laptop:~/dev/rockstor-doc> docker run --rm -v $PWD:/docs:z ghcr.io/rockstor/rockstor-doc:master make html
 
+.. note::
+
+   These Docker commands include the ``:z`` volume mount option to ensure the container can access the documentation directory on systems enforcing SELinux.
+   This option applies a shared SELinux security label to the directory but should have no effect on systems without SELinux enabled.
+   If the option causes an error on such systems, try removing ``:z`` from the command and rerunning it before attempting further troubleshooting.
+   
 HTML files are generated in the :code:`_build/html` directory.
 From a separate terminal window, you can have a simple Python webserver always serving up this content with the following command:
 
@@ -188,7 +195,7 @@ command:
 
 .. code-block:: console
 
-    you@laptop:~/dev/rockstor-doc> docker run --rm -v $PWD:/docs ghcr.io/rockstor/rockstor-doc:master make linkcheck
+    you@laptop:~/dev/rockstor-doc> docker run --rm -v $PWD:/docs:z ghcr.io/rockstor/rockstor-doc:master make linkcheck
 
 If linkcheck errors occur in documents you have not modified and they are not in scope of your changes, 
 you can probably ignore them and/or open another issue on github to address required changes (so this knowledge is not lost over time).
@@ -261,7 +268,7 @@ If you use the Docker image, you must use the following command:
 
 .. code-block:: console
 
-        you@laptop:~/dev/rockstor-doc> docker run --rm -v $PWD:/docs ghcr.io/rockstor/rockstor-doc:master sphinx-build -b rediraffewritediff . _build/rediraffe
+        you@laptop:~/dev/rockstor-doc> docker run --rm -v $PWD:/docs:z ghcr.io/rockstor/rockstor-doc:master sphinx-build -b rediraffewritediff . _build/rediraffe
 
 You should now see the needed redirects in :code:`redirects.txt`.
 
